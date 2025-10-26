@@ -1,0 +1,60 @@
+# 配置文件
+
+# 数据路径
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  events_file: "events.csv"
+  items_file: "item_properties.csv"
+  category_file: "category_tree.csv"
+
+# 模型路径
+models:
+  save_dir: "models"
+  cf_model: "collaborative_filtering.pkl"
+  content_model: "content_based.pkl"
+  hybrid_model: "hybrid.pkl"
+
+# 推荐参数
+recommendation:
+  default_top_k: 10
+  min_interactions: 3  # 用户最少交互次数
+  test_size: 0.2       # 测试集比例
+  random_state: 42
+
+# 协同过滤参数
+collaborative_filtering:
+  algorithm: "ALS"  # ALS, BPR, ItemKNN, Cosine (使用implicit库)
+  n_factors: 64     # 隐因子数量
+  n_epochs: 15      # 训练轮数
+  lr_all: 0.005     # 学习率（ALS不使用）
+  reg_all: 0.01     # 正则化参数
+  user_based: false # true: 基于用户, false: 基于物品
+
+# 基于内容的推荐参数
+content_based:
+  similarity_metric: "cosine"  # cosine, euclidean, pearson
+  min_similarity: 0.1
+
+# 混合推荐参数
+hybrid:
+  cf_weight: 0.6        # 协同过滤权重
+  content_weight: 0.4   # 基于内容权重
+  strategy: "weighted"  # weighted, switching, cascade
+
+# 评估参数
+evaluation:
+  metrics: ["precision", "recall", "ndcg", "map"]
+  k_values: [5, 10, 20]
+
+# API配置
+api:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}"
+  file: "logs/recommender.log"
